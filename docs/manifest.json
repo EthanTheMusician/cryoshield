@@ -1,0 +1,12 @@
+{
+  "name": "CryoShield",
+  "short_name": "CryoShield",
+  "description": "Companion app for the CryoShield cooled medicine carrier",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06222e",
+  "theme_color": "#06222e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
