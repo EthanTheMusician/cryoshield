@@ -2,771 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CryoShield</title>
-<meta name="theme-color" content="#06222e">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryoShield | Cold medicine, anywhere you go</title>
+<meta name="description" content="CryoShield is a portable, actively cooled carrier that keeps a biologic autoinjector pen between 2 and 8 °C. A Conrad Challenge 2026–27 Health Sciences project.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--soft:light-dark(#3d5d6b,#9fc3d1);
---panel:light-dark(#ffffff,#0c3242);--line:light-dark(#b9dbe7,#1d4b5d);
---ice:#28b7e0;--ok:#1aa37a;--warn:#ff2e7e;--frost:#7ad3f0}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
-.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header h1{font-size:clamp(32px,5vw,50px)}
-header p{color:var(--soft);max-width:62ch;margin:.6em 0 0}
-.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-/* phone frame (dropped on real phones, see bottom) */
-.phone{background:#0a1a22;border-radius:46px;padding:12px;box-shadow:0 30px 60px -30px rgba(6,34,46,.55);max-width:390px;margin-inline:auto;width:100%}
-.screen{background:var(--panel);border-radius:36px;overflow:hidden;min-height:720px;display:flex;flex-direction:column}
-.bar{display:flex;justify-content:space-between;padding:14px 26px 6px;font-size:13px;font-weight:600}
-.bar .on{color:var(--ok)}.bar .off{color:var(--warn)}
-.notch{width:110px;height:26px;background:#0a1a22;border-radius:0 0 16px 16px;margin:-14px auto 0}
-.app{padding:10px 20px 18px;flex:1;display:flex;flex-direction:column;gap:14px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top h2{font-size:22px}
-.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-.pill.bad{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
-.pill.idle{background:color-mix(in srgb,var(--soft) 16%,transparent);color:var(--soft)}
-.gauge{position:relative;display:grid;place-items:center}
-.gauge svg{width:100%;max-width:250px;height:auto}
-.gauge .t{position:absolute;text-align:center}
-.gauge .t b{display:block;font:700 54px/1 "Space Grotesk",sans-serif}
-.gauge .t span{font-size:14px;color:var(--soft)}
-.stale{opacity:.45}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{background:color-mix(in srgb,var(--ice) 8%,transparent);border-radius:16px;padding:10px 12px}
-.tile small{display:block;font-size:13px;color:var(--soft)}
-.tile b{font:700 20px/1.2 "Space Grotesk",sans-serif}
-.tile em{font-style:normal;font-size:12px;color:var(--soft);font-weight:500}
-.meter{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--ok)}
-.alert{border-radius:14px;padding:10px 12px;font-size:14px;background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
-.alert p{margin:0}.alert p+p{margin-top:6px}
-.alert[hidden],.msg[hidden]{display:none}
-.msg{font-size:14px;color:var(--soft);margin:0}
-.chartbox h3{font-size:15px;margin-bottom:4px}
-.chartbox svg{width:100%;height:110px;display:block}
-.tabs{display:flex;border-top:1px solid var(--line)}
-.tabs button{flex:1;background:none;border:0;padding:12px 0;font:600 14px Inter,sans-serif;color:var(--soft);min-height:48px;cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--ice)}
-.log{list-style:none;margin:0;padding:0;font-size:14px}
-.log li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
-.log time{color:var(--soft);flex:none;min-width:62px;white-space:nowrap}
-.hide{display:none!important}
-.lid h3{font-size:16px;margin:4px 0 8px}
-.lid dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
-.lid dt{color:var(--soft)}.lid dd{margin:0;font-weight:600}
-.stack{display:flex;flex-direction:column;gap:8px}
-/* side panel */
-.sim{background:var(--panel);border-radius:24px;padding:clamp(18px,3vw,30px)}
-.sim h2{font-size:26px}
-.sim>p{color:var(--soft);margin:.4em 0 1.2em}
-.row{margin-bottom:18px}
-.row label,.row .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
-input[type=range]{width:100%;accent-color:var(--ice);height:44px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button,.btn{font:600 15px Inter,sans-serif;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:#04202b}
-.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.ice{background:var(--ice);border-color:var(--ice);color:#04202b;font-size:17px;min-height:52px}
-button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.note{font-size:13px;color:var(--soft);margin-top:16px}
-code,.hex{font:13px ui-monospace,Consolas,monospace;word-break:break-all}
-body[data-mode=live] .demo-only,body[data-mode=demo] .live-only{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* On a real phone, drop the pretend phone frame and use the whole screen */
-@media(max-width:520px){
-  .band{padding:0}
-  header{padding:16px 16px 0}header h1{font-size:28px}header p{display:none}
-  .grid{margin-top:10px;gap:16px}
-  .phone{background:none;padding:0;border-radius:0;box-shadow:none;max-width:none}
-  .screen{border-radius:0;min-height:calc(100svh - 70px)}
-  .notch{display:none}
-  .sim{border-radius:0}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body data-mode="demo">
-<section class="band"><div class="wrap">
-<header>
-<h1>CryoShield</h1>
-<p>Companion app for the CryoShield cooling lid. Use <b>Live lid</b> to connect to the real ESP32 lid over Bluetooth, or <b>Demo</b> to try it with a simulated lid.</p>
-</header>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="">CryoShield</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="product.html">The Product</a>
+    <a href="impact.html">Why It Matters</a>
+    <a href="team.html">Our Team</a>
+  </nav>
+  <a class="btn dark" href="team.html#contact">Contact us</a>
+</div></header>
 
-<div class="grid">
-  <div class="phone"><div class="screen">
-    <div class="notch"></div>
-    <div class="bar"><span id="clock">9:41</span><span id="conn">CryoShield</span></div>
-
-    <!-- HOME TAB -->
-    <div class="app" id="home">
-      <div class="top"><h2>Dupixent pen</h2><span class="pill" id="status">In range</span></div>
-      <div class="live-only stack" id="connectBox">
-        <button class="btn ice" id="connectBig">Connect to lid</button>
-        <p class="msg" id="btmsg" hidden></p>
-      </div>
-      <div class="gauge" id="gaugeBox">
-        <svg viewBox="0 0 220 220" aria-hidden="true">
-          <circle cx="110" cy="110" r="92" fill="none" stroke="var(--line)" stroke-width="14" stroke-dasharray="434 578" transform="rotate(135 110 110)" stroke-linecap="round"/>
-          <circle id="arc" cx="110" cy="110" r="92" fill="none" stroke="var(--ok)" stroke-width="14" stroke-dasharray="0 578" transform="rotate(135 110 110)" stroke-linecap="round"/>
-        </svg>
-        <div class="t"><b id="temp">--</b><span id="tempsub">chamber °C · target 2–8</span></div>
-      </div>
-      <div class="alert" id="alert" hidden role="status"></div>
-      <div class="tiles">
-        <div class="tile"><small>Cooling</small><b id="cool">—</b></div>
-        <div class="tile"><small>Power</small><b id="src">—</b></div>
-        <div class="tile"><small>Battery</small><b id="batt">—</b><div class="meter"><i id="battbar" style="width:0%"></i></div></div>
-        <div class="tile"><small>Est. time left</small><b id="left">—</b></div>
-        <div class="tile"><small>Above 25°C?</small><b id="heat">Never</b></div>
-        <div class="tile"><small>14-day clock</small><b id="clock14">Not started</b></div>
-      </div>
-      <div class="chartbox"><h3>Last 6 hours</h3><svg id="chart" aria-label="Chamber temperature over the last 6 hours"></svg></div>
-    </div>
-
-    <!-- EVENTS TAB -->
-    <div class="app hide" id="hist">
-      <div class="top"><h2>Event log</h2></div>
-      <ul class="log" id="log"></ul>
-    </div>
-
-    <!-- LID TAB -->
-    <div class="app hide lid" id="lid">
-      <div class="top"><h2>Lid</h2><span class="pill idle" id="lidpill">—</span></div>
-      <div class="live-only stack">
-        <button class="btn ice" id="connectBtn">Connect to lid</button>
-        <button class="btn" id="disconnectBtn">Disconnect</button>
-      </div>
-      <dl id="lidinfo"></dl>
-      <div>
-        <h3>Power source</h3>
-        <div class="seg" id="lidsrc">
-          <button data-v="Battery" aria-pressed="false">Power bank</button>
-          <button data-v="USB" aria-pressed="false">Wall USB</button>
-          <button data-v="Solar" aria-pressed="false">Solar</button>
-        </div>
-        <p class="msg" style="margin-top:6px">The lid can't tell these apart by itself (all are 5 V USB), so set it here.</p>
-      </div>
-      <div class="stack">
-        <h3>Actions</h3>
-        <button class="btn" id="newPen">New pen loaded</button>
-        <button class="btn" id="startClock">Start 14-day clock now</button>
-        <button class="btn" id="charged">Power bank fully charged</button>
-        <button class="btn" id="notifBtn">Turn on phone alerts</button>
-        <button class="btn" id="wakeBtn">Keep screen on while monitoring</button>
-        <p class="msg" id="lidmsg" hidden></p>
-      </div>
-    </div>
-
-    <div class="tabs" role="tablist">
-      <button role="tab" id="t-home" aria-selected="true">Home</button>
-      <button role="tab" id="t-hist" aria-selected="false">Events</button>
-      <button role="tab" id="t-lid" aria-selected="false">Lid</button>
-    </div>
-  </div></div>
-
-  <!-- SIDE PANEL -->
-  <div class="sim">
-    <div class="row"><span class="lab">Mode</span>
-      <div class="seg" id="mode">
-        <button data-v="live" aria-pressed="false">Live lid</button>
-        <button data-v="demo" aria-pressed="true">Demo</button>
-      </div></div>
-
-    <div class="demo-only">
-      <h2>Simulator</h2>
-      <p>Stands in for the real lid's sensor and battery. Speed up time to see a full day.</p>
-      <div class="row"><label for="out">Outside temperature <span id="outv">30°C</span></label>
-        <input type="range" id="out" min="-10" max="45" value="30"></div>
-      <div class="row"><span class="lab">Power source</span>
-        <div class="seg" id="power">
-          <button data-v="Battery" aria-pressed="true">Battery</button>
-          <button data-v="USB" aria-pressed="false">Wall USB</button>
-          <button data-v="Solar" aria-pressed="false">Solar</button>
-          <button data-v="Off" aria-pressed="false">Lid off / dead</button>
-        </div></div>
-      <div class="row"><span class="lab">Time speed</span>
-        <div class="seg" id="speed">
-          <button data-v="1" aria-pressed="false">1 min/s</button>
-          <button data-v="10" aria-pressed="true">10 min/s</button>
-          <button data-v="60" aria-pressed="false">1 hr/s</button>
-        </div></div>
-      <div class="row"><span class="lab">Backup gel packs</span>
-        <div class="seg" id="gel">
-          <button data-v="1" aria-pressed="true">Loaded</button>
-          <button data-v="0" aria-pressed="false">None</button>
-        </div></div>
-      <div class="acts">
-        <button class="btn" id="pause">Pause</button>
-        <button class="btn main" id="reset">Reset with fresh pen</button>
-      </div>
-      <p class="note">Model: insulation leak, Peltier elements in the cap that switch on above 6°C and off below 3°C, roughly 37 Wh of battery, and gel that absorbs heat until it melts. Numbers are placeholders until real tests.</p>
-    </div>
-
-    <div class="live-only">
-      <h2>Live lid</h2>
-      <p>Talks to the ESP32 in the lid over Bluetooth Low Energy. Works in Chrome or Edge on Android, Windows, Mac and Chromebooks. iPhone browsers can't use Bluetooth; try the free <b>Bluefy</b> browser there.</p>
-      <p class="note">The app only watches. The thermostat runs on the lid even when no phone is connected. Alerts only work while this page is open, so turn on <b>Keep screen on</b> while monitoring.</p>
-      <h3 style="margin-top:18px">Last packet from the lid</h3>
-      <p class="hex" id="rawhex">none yet</p>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">Conrad Challenge 2026–27 · Health Sciences</span>
+    <h1>Cold medicine, anywhere you go.</h1>
+    <p class="lead">CryoShield is a portable, actively cooled carrier that keeps a biologic autoinjector pen between 2 and 8 °C, on a commute, a road trip or a hot day with no fridge in sight.</p>
+    <div class="acts">
+      <a class="btn" href="product.html">See how it works</a>
+      <a class="btn ghost" href="team.html">Meet the team</a>
     </div>
   </div>
+  <figure class="diagram" style="margin:0">
+    <img src="cutaway.svg" alt="Cutaway of CryoShield: a cooling cap with Peltier elements, heat sinks, fan, controller and display, on top of an insulated body that holds one pen.">
+  </figure>
 </div>
+<div class="wrap"><div class="facts">
+  <div><b>2–8 °C</b><span>the fridge range biologic pens need, held on the go</span></div>
+  <div><b>3 °C</b><span>cooling switches off here, so the pen can't freeze</span></div>
+  <div><b>3 ways</b><span>to power it: power bank, wall outlet or solar panel</span></div>
+  <div><b>1 pen</b><span>custom cushioned cell sized for a 300 mg autoinjector</span></div>
+</div></div>
+</section>
+
+<section class="tint"><div class="wrap">
+  <div class="intro">
+    <span class="kicker">The problem</span>
+    <h2>Biologic medicines can't take the heat.</h2>
+    <p>Millions of people treat conditions like eczema and asthma with biologic medicines in prefilled pens. These pens must stay refrigerated at 2–8 °C. They can't be frozen or shaken, and once warmed to room temperature they must be used within 14 days, and never kept above 25 °C. <em class="todo">[Add a statistic on how many people use biologic pens, with source]</em></p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0Z"/></svg></div>
+      <h3>Heat ruins it</h3>
+      <p>A hot car, a summer day or a long trip can push a pen past its safe range. A spoiled pen can cost <em class="todo">[$ amount + source]</em> and means a missed dose.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/></svg></div>
+      <h3>Ice can freeze it</h3>
+      <p>Ice packs melt within hours, and if they touch the pen they can freeze the medicine, which ruins it just as surely as heat.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3>You can't see it</h3>
+      <p>Cooler bags give no reading. Patients have no way to know what temperature their medicine actually reached.</p>
+    </div>
+  </div>
 </div></section>
 
-<script>
-"use strict";
-/* =========================================================================
-   CryoShield app
-   - S is the state the screen shows. It points at either D (demo lid) or L (live lid).
-   - The live lid sends a 16-byte "status" packet every 5 s (see decodeStatus).
-   - Bluetooth IDs and byte layout must match firmware/cryoshield_lid.ino.
-   ========================================================================= */
-const $ = id => document.getElementById(id);
+<section><div class="wrap grid-2">
+  <div>
+    <span class="kicker">Our solution</span>
+    <h2>A tiny fridge built for one pen.</h2>
+    <p>CryoShield pairs a 3D-printed cooling cap with an insulated, cushioned body. Solid-state Peltier elements in the cap pull heat out of the chamber, and a built-in thermostat keeps the pen between 3 and 6 °C, well inside the safe range.</p>
+    <p>It runs from an ordinary USB power bank, a wall outlet or a small solar panel, and a display on the cap shows the temperature at a glance.</p>
+    <a class="btn dark" href="product.html">Explore the product</a>
+  </div>
+  <div class="slot square">Photo of the CryoShield prototype<br><em class="todo">[Add a photo or 3D render]</em></div>
+</div></section>
 
-const UUID = {
-  svc:    "72a73460-37ee-423b-b6fe-5a91ea9f5070",
-  status: "72a73460-37ee-423b-b6fe-5a91ea9f5071",
-  hist:   "72a73460-37ee-423b-b6fe-5a91ea9f5072",
-  cmd:    "72a73460-37ee-423b-b6fe-5a91ea9f5073",
-};
-const SRC_CODES = {Battery: 0, USB: 1, Solar: 2};
-const SRC_NAMES = ["Battery", "USB", "Solar", "Unknown"];
-const USABLE_WH = 31;              // same as the firmware
-const SIX_H = 6 * 3600e3;
-const STORE = "cryoshield-live-v1";
+<section class="tint"><div class="wrap">
+  <div class="intro"><span class="kicker">How it works</span><h2>Sense. Cool. Protect. Show.</h2></div>
+  <ol class="steps">
+    <li><h3>Sense</h3><p>A digital temperature sensor beside the pen checks the chamber every second.</p></li>
+    <li><h3>Cool</h3><p>Above 6 °C, the Peltier elements and fan switch on and pull heat out through the cap.</p></li>
+    <li><h3>Protect</h3><p>Below 3 °C, cooling stops, so the pen never freezes. Foam walls and gel packs hold the cold.</p></li>
+    <li><h3>Show</h3><p>The display shows the live temperature and warns if the pen gets too warm or too cold.</p></li>
+  </ol>
+</div></section>
 
-// ---------- shared state helpers ----------
-function blank() {
-  return {t: null, sensorErr: false, on: false, src: "Unknown", batt: null, battMeasured: false,
-    powerW: 0, powerLog: [], breach: false, breachAt: null, breachUnknown: false, froze: false,
-    maxT: null, gapMs: null, warmSince: null, hist: [], log: [], connected: false,
-    hadConnection: false, discAt: null, lastPacket: null, lastSeen: null, now: Date.now(),
-    alerts: {}, band: null};
-}
-function add(st, txt) { st.log.unshift({ts: st.now, txt}); st.log = st.log.slice(0, 200); if (st === L) save(); }
-function pushHist(st, ts, t, minGap) {
-  const last = st.hist.at(-1);
-  if (!last || ts - last.ts >= minGap) st.hist.push({ts, t});
-  st.hist = st.hist.filter(p => st.now - p.ts <= SIX_H);
-}
-function bandOf(st) {
-  if (st.t == null) return "none";
-  return st.t < 2 ? "cold" : st.t > 25 ? "hot" : st.t > 8 ? "warm" : "ok";
-}
-const BAND_MSG = {cold: "Below 2°C — freeze risk", warm: "Above 8°C — cooling down", hot: "Above 25°C — medicine at risk",
-  ok: "In range 2–8°C", none: "No temperature reading (sensor error)"};
-// Call after every new reading: tracks "warm since" and logs range changes.
-function onReading(st) {
-  if (st.t != null && st.t > 8) { if (st.warmSince == null) st.warmSince = st.now; } else st.warmSince = null;
-  const b = bandOf(st);
-  if (b !== st.band) { if (st.band !== null || b !== "ok") add(st, BAND_MSG[b]); st.band = b; }
-}
-const srcLabel = s => ({Battery: "Battery", USB: "Wall USB", Solar: "Solar", Off: "None"}[s] || "—");
+<section><div class="wrap">
+  <div class="intro"><span class="kicker">Innovation video</span><h2>See CryoShield in action.</h2></div>
+  <div class="slot">Innovation Video (3–5 minutes)<br><em class="todo">[Replace this box with your YouTube or Vimeo embed]</em></div>
+</div></section>
 
-// ---------- alerts ----------
-function computeAlerts(st) {
-  const A = {};
-  const on = st.connected;
-  if (on && st.t != null) {
-    if (st.t > 25) A.hot = ["Too hot", "Chamber above 25°C. The medicine is at risk."];
-    else if (st.warmSince != null && st.now - st.warmSince > 30 * 60e3) A.warm = ["Too warm", "Above 8°C for more than 30 minutes."];
-    if (st.t < 2) A.cold = ["Near freezing", "Chamber below 2°C. Dupixent must never freeze."];
-  }
-  if (on && st.sensorErr) A.sensor = ["Sensor error", "The lid can't read the temperature, so cooling is paused for safety."];
-  if (st.froze) A.froze = ["Went below 0°C", "The pen may have frozen. Check with a pharmacist before using it."];
-  if (st.breach) A.breach = ["14-day clock started", "The chamber went above 25°C, or the clock was started by hand. Use the pen within 14 days."];
-  if (on && st.src === "Battery" && st.batt != null && st.batt < 20) A.batt = ["Battery low", `Power bank at ${Math.round(st.batt)}%. Plug in or use solar.`];
-  if (st.hadConnection && !on && st.discAt != null && st.now - st.discAt > 60e3) A.disc = ["Lid disconnected", "No contact for over a minute. Readings and alerts are paused."];
-  if (st.gapMs && !st.breach) A.gap = ["Unmonitored gap", `The lid had no power for up to ${fmtDur(st.gapMs)}, so the temperature then is unknown. If the pen could have got warm, start the 14-day clock on the Lid tab.`];
-  return A;
-}
-function checkAlerts(st) {
-  const A = computeAlerts(st), prev = st.alerts || {};
-  for (const k in A) if (!prev[k]) { add(st, "Alert: " + A[k][0]); notify(A[k][0], A[k][1], k); }
-  st.alerts = A;
-}
-async function notify(title, body, tag) {
-  try { navigator.vibrate?.([200, 100, 200]); } catch {}
-  if (!("Notification" in window) || Notification.permission !== "granted") return;
-  try {
-    // Android Chrome only allows notifications through a service worker
-    const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) { await reg.showNotification("CryoShield: " + title, {body, tag, renotify: true, icon: "icon.svg"}); return; }
-    new Notification("CryoShield: " + title, {body, tag});
-  } catch {}
-}
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta">
+    <div><h2 style="color:#fff">Help us bring CryoShield to patients.</h2>
+      <p>We're looking for patients, pharmacists and mentors to test and improve our prototype.</p></div>
+    <div class="acts"><a class="btn" href="team.html#contact">Get in touch</a><a class="btn ghost" href="impact.html">Why it matters</a></div>
+  </div>
+</div></section>
+</main>
 
-/* =========================================================================
-   DEMO LID (the simulator from the first demo)
-   ========================================================================= */
-function newDemo(keep) {
-  const s = blank();
-  Object.assign(s, {t: 5, src: "Battery", batt: 100, connected: true, hadConnection: true, maxT: 5, band: "ok"});
-  s.sim = Object.assign({t: 5, out: 30, speed: 10, useGel: 1, gel: 100, src: "Battery", paused: false}, keep || {});
-  s.sim.t = 5; s.sim.gel = 100;
-  s.log = [{ts: s.now, txt: "Demo: pen loaded at 5.0°C"}];
-  return s;
-}
-function simStep(dt) {           // dt in minutes
-  const M = D.sim, tau = 240, cool = 0.32;
-  let dT = (M.out - M.t) / tau * dt;
-  if (M.useGel && M.gel > 0 && dT > 0) {
-    const take = Math.min(dT * 0.85, M.gel * 0.02);
-    M.gel = Math.max(0, M.gel - take / 0.02); dT -= take;
-    if (M.gel === 0) add(D, "Backup gel fully melted");
-  }
-  const lidOn = M.src !== "Off" && (M.src !== "Battery" || D.batt > 0);
-  if (lidOn) { if (!D.on && M.t > 6) D.on = true; if (D.on && M.t < 3) D.on = false; }
-  else { if (D.on) add(D, M.src === "Off" ? "Lid powered off" : "Battery empty — cooling stopped"); D.on = false; }
-  if (D.on) dT -= cool * dt * (M.src === "Solar" ? 0.7 : 1);
-  M.t += dT;
-  D.powerW = lidOn ? (D.on ? 7 : 0.3) : 0;
-  if (M.src === "Battery") D.batt = Math.max(0, D.batt - D.powerW * dt / 60 / 37 * 100);
-  D.now += dt * 60000;
-  if (lidOn) {
-    if (!D.connected) { const g = D.now - D.discAt; D.connected = true; D.gapMs = (D.gapMs || 0) + g; add(D, `Lid back on after ${fmtDur(g)} without power — temperature during that time is unknown`); }
-    D.t = M.t; D.src = M.src; D.lastPacket = D.now;
-    if (D.maxT == null || D.t > D.maxT) D.maxT = D.t;
-    if (!D.breach && D.t > 25) { D.breach = true; D.breachAt = D.now; add(D, "Above 25°C — 14-day clock started"); }
-    if (!D.froze && D.t < 0) { D.froze = true; add(D, "Below 0°C — the pen may have frozen"); }
-    pushHist(D, D.now, D.t, 5 * 60000);
-    onReading(D);
-  } else if (D.connected) { D.connected = false; D.discAt = D.now; add(D, "Lid disconnected"); }
-}
-function demoTimeLeft() {
-  if (D.sim.src === "Off") return "0 h";
-  if (D.sim.src !== "Battery") return "Unlimited";
-  const duty = Math.min(1, Math.max(0, (D.sim.out - 5) / 240 / 0.32)), avgW = 0.3 + 6.7 * duty;
-  const h = D.batt / 100 * 37 / avgW;
-  return h > 48 ? "48+ h" : h.toFixed(1) + " h";
-}
-
-/* =========================================================================
-   LIVE LID (Web Bluetooth)
-   ========================================================================= */
-let dev = null, ch = null, userStop = false, connecting = false, histRx = null, lidOffset = null;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const u16 = v => [v & 255, (v >> 8) & 255];
-const u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
-
-// Turn the 16 bytes from the lid into named values. Layout is in README.md.
-function decodeStatus(v) {
-  const raw = v.getInt16(0, true), f = v.getUint8(2), mx = v.getInt16(10, true);
-  return {
-    t: raw === -32768 ? null : raw / 100,
-    on: !!(f & 1), breach: !!(f & 2), sensorErr: !!(f & 4), src: SRC_NAMES[(f >> 3) & 3],
-    clockSet: !!(f & 32), battMeasured: !!(f & 64), froze: !!(f & 128),
-    batt: v.getUint8(3), powerW: v.getUint16(4, true) / 1000, uptime: v.getUint32(6, true),
-    maxT: mx === -32768 ? null : mx / 100, breachUnix: v.getUint32(12, true),
-  };
-}
-const hexOf = v => Array.from(new Uint8Array(v.buffer, v.byteOffset, v.byteLength), b => b.toString(16).padStart(2, "0")).join(" ");
-
-function applyStatus(d) {
-  const st = L, now = Date.now();
-  st.now = now; st.lastPacket = now; st.lastSeen = now;
-  lidOffset = now - d.uptime * 1000;           // converts lid uptime to real time
-  if (!d.clockSet && st.connected) sendCmd(0x01, u32(Math.floor(now / 1000))).catch(() => {});
-  if (d.src !== st.src && st.src !== "Unknown") add(st, "Power source: " + srcLabel(d.src));
-  Object.assign(st, {t: d.t, sensorErr: d.sensorErr, on: d.on, src: d.src, batt: d.batt,
-    battMeasured: d.battMeasured, powerW: d.powerW, maxT: d.maxT, uptime: d.uptime, clockSet: d.clockSet});
-  if (d.breach && !st.breach) add(st, "Above 25°C — 14-day clock started");
-  st.breach = d.breach; st.breachUnknown = d.breachUnix === 1; st.breachAt = d.breachUnix > 1 ? d.breachUnix * 1000 : null;
-  if (d.froze && !st.froze) add(st, "Lid saw below 0°C — the pen may have frozen");
-  st.froze = d.froze;
-  st.powerLog.push({ts: now, w: d.powerW});
-  st.powerLog = st.powerLog.filter(p => now - p.ts <= 30 * 60e3);
-  if (d.t != null) pushHist(st, now, d.t, 60000);
-  onReading(st);
-  if (now - (st.savedAt || 0) > 30000) save();
-}
-
-// History arrives in pieces: a header (FF FF, count, newest uptime) then chunks of up to 8 readings.
-function onHist(v) {
-  if (v.getUint16(0, true) === 0xFFFF) {
-    const n = v.getUint16(2, true);
-    histRx = {n, newest: v.getUint32(4, true), vals: new Array(n), got: 0};
-    histRx.timer = setTimeout(() => histRx && finishHist(), 8000);  // don't wait forever if a piece is lost
-    if (n === 0) finishHist();
-    return;
-  }
-  if (!histRx) return;
-  const i0 = v.getUint16(0, true);
-  for (let k = 0; 2 + 2 * k + 1 < v.byteLength; k++) {
-    const i = i0 + k;
-    if (i < histRx.n && histRx.vals[i] === undefined) { histRx.vals[i] = v.getInt16(2 + 2 * k, true); histRx.got++; }
-  }
-  if (histRx.got >= histRx.n) finishHist();
-}
-function finishHist() {
-  const r = histRx; histRx = null; clearTimeout(r.timer);
-  if (lidOffset == null) return;
-  const pts = [];
-  r.vals.forEach((raw, i) => {
-    if (raw === undefined || raw === -32768) return;
-    pts.push({ts: lidOffset + (r.newest - (r.n - 1 - i) * 300) * 1000, t: raw / 100});
-  });
-  for (const p of pts) if (!L.hist.some(q => Math.abs(q.ts - p.ts) < 150000)) L.hist.push(p);
-  L.hist.sort((a, b) => a.ts - b.ts);
-  L.hist = L.hist.filter(p => L.now - p.ts <= SIX_H);
-  if (pts.length) {
-    const ts = pts.map(p => p.t);
-    add(L, `Got ${pts.length} stored readings from the lid: lowest ${Math.min(...ts).toFixed(1)}°C, highest ${Math.max(...ts).toFixed(1)}°C`);
-  }
-  save(); render();
-}
-
-async function sendCmd(op, bytes = []) {
-  if (!ch) throw new Error("Not connected");
-  const b = new Uint8Array([op, ...bytes]);
-  await (ch.cm.writeValueWithResponse ? ch.cm.writeValueWithResponse(b) : ch.cm.writeValue(b));
-}
-const onStatusEvt = e => { $("rawhex").textContent = hexOf(e.target.value); applyStatus(decodeStatus(e.target.value)); if (S === L) render(); };
-const onHistEvt = e => onHist(e.target.value);
-
-async function connect() {
-  if (!navigator.bluetooth) { showMsg("btmsg", "This browser can't use Bluetooth. Use Chrome or Edge on Android, Windows, Mac or a Chromebook. On iPhone, use the free Bluefy browser."); return; }
-  try {
-    connecting = true; userStop = false; render();
-    const d = await navigator.bluetooth.requestDevice({filters: [{services: [UUID.svc]}]});  // shows the chooser
-    if (dev && dev !== d) dev.removeEventListener("gattserverdisconnected", onGone);
-    dev = d;
-    dev.addEventListener("gattserverdisconnected", onGone);
-    await attach();
-    showMsg("btmsg", "");
-  } catch (e) {
-    showMsg("btmsg", e.name === "NotFoundError" ? "No lid chosen. Is it switched on and nearby?" :
-      e.name === "SecurityError" ? "Bluetooth is blocked on this page. Open the app from its own web address (for example GitHub Pages), not inside another page." :
-      "Couldn't connect: " + e.message);
-  } finally { connecting = false; render(); }
-}
-// Open the connection and subscribe. Also used to reconnect without the chooser.
-async function attach() {
-  const server = await dev.gatt.connect();
-  const svc = await server.getPrimaryService(UUID.svc);
-  const st = await svc.getCharacteristic(UUID.status);
-  const hi = await svc.getCharacteristic(UUID.hist);
-  const cm = await svc.getCharacteristic(UUID.cmd);
-  ch = {st, hi, cm};
-  st.removeEventListener("characteristicvaluechanged", onStatusEvt); st.addEventListener("characteristicvaluechanged", onStatusEvt);
-  hi.removeEventListener("characteristicvaluechanged", onHistEvt); hi.addEventListener("characteristicvaluechanged", onHistEvt);
-  await st.startNotifications();
-  await hi.startNotifications();
-
-  const awayMs = L.lastSeen ? Date.now() - L.lastSeen : null;
-  L.now = Date.now();
-  L.devName = dev.name || "CryoShield";
-  add(L, L.discAt != null ? "Lid reconnected" : "Connected to " + L.devName);
-  L.connected = true; L.hadConnection = true; L.discAt = null;
-
-  await sendCmd(0x01, u32(Math.floor(Date.now() / 1000)));     // tell the lid the time
-  const v = await st.readValue();
-  const first = decodeStatus(v);
-  $("rawhex").textContent = hexOf(v);
-  // If the lid has been on for less time than we were away, it restarted: it may have lost power.
-  if (awayMs != null && first.uptime * 1000 < awayMs - 60000) {
-    const g = awayMs - first.uptime * 1000;   // the longest it could have been off
-    L.gapMs = (L.gapMs || 0) + g;
-    add(L, `The lid restarted while the phone was away, so it may have had no power for up to ${fmtDur(g)}. Temperature during that time is unknown.`);
-  }
-  applyStatus(first);
-  // Ask for the readings we missed (at least the last 6 hours, at most 14 days).
-  const need = awayMs == null ? 72 : Math.ceil(awayMs / 300000) + 2;
-  await sendCmd(0x02, u16(Math.min(4032, Math.max(72, need))));
-  render();
-}
-function onGone() {
-  ch = null; histRx = null;
-  if (!L.connected) return;
-  L.connected = false; L.now = L.discAt = Date.now();
-  add(L, userStop ? "Disconnected from lid" : "Lid disconnected — trying to reconnect");
-  if (userStop) L.hadConnection = false;   // you chose to disconnect: no alert
-  save();
-  if (!userStop) reconnect();
-  render();
-}
-async function reconnect() {
-  let wait = 2000;
-  while (dev && !L.connected && !userStop) {
-    await sleep(wait);
-    if (L.connected || userStop) return;
-    try { await attach(); return; } catch { wait = Math.min(wait * 1.5, 30000); }
-  }
-}
-function disconnect() {
-  userStop = true;
-  if (dev?.gatt.connected) dev.gatt.disconnect(); else onGone();
-}
-
-// ---------- saving the live log on this phone ----------
-const KEEP = ["hist", "log", "lastSeen", "gapMs", "devName", "t", "src", "batt", "battMeasured", "breach", "breachAt", "breachUnknown", "froze", "maxT", "lastPacket"];
-function save() {
-  L.savedAt = Date.now();
-  try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, L[k]])))); } catch {}
-}
-function load() {
-  const s = blank();
-  try { Object.assign(s, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch {}
-  s.connected = false; s.hadConnection = false; s.now = Date.now();
-  return s;
-}
-
-/* =========================================================================
-   SCREEN
-   ========================================================================= */
-function fmt(ts) {
-  const d = new Date(ts), n = new Date(S.now);
-  const hm = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
-  return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString([], {month: "short", day: "numeric"}) + " " + hm;
-}
-function fmtDur(ms) { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + " min" : (m / 60).toFixed(1) + " h"; }
-function showMsg(id, txt) { const m = $(id); m.textContent = txt; m.hidden = !txt; }
-
-function timeLeft(st) {
-  if (st === D) return demoTimeLeft();
-  if (!st.connected || st.batt == null) return "—";
-  if (st.src === "USB") return "Unlimited";
-  if (st.src === "Solar") return "Depends on sun";
-  const avgW = st.powerLog.length ? st.powerLog.reduce((a, p) => a + p.w, 0) / st.powerLog.length : 0;
-  if (avgW < 0.05) return "—";
-  const h = st.batt / 100 * USABLE_WH / avgW;
-  return h > 48 ? "48+ h" : h.toFixed(1) + " h";
-}
-
-function render() {
-  const st = S, live = st === L;
-  document.body.dataset.mode = live ? "live" : "demo";
-  const b = bandOf(st);
-
-  // top bar
-  const conn = $("conn");
-  conn.textContent = live ? (st.connected ? "● " + (st.devName || "Lid") : connecting ? "Connecting…" : "○ Not connected") : "● Demo lid";
-  conn.className = st.connected ? "on" : live && st.hadConnection ? "off" : "";
-  $("clock").textContent = new Date(st.now).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
-
-  // connect button on Home
-  $("connectBox").classList.toggle("hide", !live || st.connected);
-  $("connectBig").disabled = connecting;
-  $("connectBig").textContent = connecting ? "Connecting…" : st.hadConnection ? "Reconnect to lid" : "Connect to lid";
-
-  // gauge + status pill
-  $("temp").textContent = st.t == null ? "--" : st.t.toFixed(1) + "°";
-  $("gaugeBox").classList.toggle("stale", !st.connected);
-  $("tempsub").textContent = st.connected ? "chamber °C · target 2–8" : st.lastPacket ? "last reading " + fmt(st.lastPacket) : "no reading yet";
-  const pill = $("status");
-  if (!st.connected) { pill.textContent = live && !st.hadConnection ? "Not connected" : "Disconnected"; pill.className = "pill " + (st.hadConnection ? "bad" : "idle"); }
-  else { pill.textContent = {ok: "In range", warm: "Warm", hot: "Too hot", cold: "Too cold", none: "Sensor error"}[b]; pill.className = "pill" + (b === "ok" ? "" : " bad"); }
-  const frac = st.t == null ? 0 : Math.min(1, Math.max(0, (st.t + 5) / 40));
-  const arc = $("arc");
-  arc.setAttribute("stroke-dasharray", `${(434 * frac).toFixed(1)} 578`);
-  arc.setAttribute("stroke", b === "ok" ? "var(--ok)" : b === "cold" ? "var(--frost)" : "var(--warn)");
-
-  // tiles
-  $("cool").textContent = !st.connected ? "—" : st.sensorErr ? "Paused" : st.on ? "Cooling" : "Idle";
-  $("src").textContent = st.connected ? srcLabel(st.src) : "—";
-  const batt = $("batt");
-  if (st.batt == null) batt.textContent = "—";
-  else batt.innerHTML = Math.round(st.batt) + "%" + (live && !st.battMeasured ? " <em>estimate</em>" : "");
-  $("battbar").style.width = (st.batt || 0) + "%";
-  $("battbar").style.background = st.batt != null && st.batt < 20 ? "var(--warn)" : "var(--ok)";
-  $("left").textContent = timeLeft(st);
-  $("heat").textContent = st.breach ? "Yes" : st.gapMs ? "Unknown gap" : "Never";
-  let c14 = "Not started";
-  if (st.breachAt != null) { const left = 14 - (st.now - st.breachAt) / 864e5; c14 = left > 0 ? left.toFixed(1) + " days left" : "Expired"; }
-  else if (st.breachUnknown) c14 = "Started (time unknown)";
-  $("clock14").textContent = c14;
-
-  // alert banner
-  const A = st.alerts || {}, al = $("alert"), keys = Object.keys(A);
-  al.hidden = !keys.length;
-  al.innerHTML = keys.map(k => `<p><b>${A[k][0]}:</b> ${A[k][1]}</p>`).join("");
-
-  drawChart();
-  $("log").innerHTML = st.log.map(e => `<li><time>${fmt(e.ts)}</time><span>${e.txt.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]))}</span></li>`).join("");
-
-  // lid tab
-  $("lidpill").textContent = st.connected ? "Connected" : "Offline";
-  $("lidpill").className = "pill " + (st.connected ? "" : "idle");
-  $("connectBtn").classList.toggle("hide", st.connected);
-  $("connectBtn").disabled = connecting;
-  $("disconnectBtn").classList.toggle("hide", !st.connected);
-  const rows = live ? [
-    ["Lid", st.devName || "—"],
-    ["Last reading", st.lastPacket ? fmt(st.lastPacket) : "—"],
-    ["Lid on for", st.connected && st.uptime != null ? (st.uptime / 3600).toFixed(1) + " h" : "—"],
-    ["Power draw", st.connected ? st.powerW.toFixed(2) + " W" : "—"],
-    ["Battery is", st.battMeasured ? "measured (INA219)" : "estimated"],
-    ["Highest this pen", st.maxT == null ? "—" : st.maxT.toFixed(1) + "°C"],
-  ] : [
-    ["Lid", "Simulated"],
-    ["Power draw", st.powerW.toFixed(1) + " W"],
-    ["Highest this pen", st.maxT == null ? "—" : st.maxT.toFixed(1) + "°C"],
-    ["Gel packs", st.sim.useGel ? Math.round(st.sim.gel) + "% left" : "none"],
-  ];
-  $("lidinfo").innerHTML = rows.map(([a, v]) => `<dt>${a}</dt><dd>${v}</dd>`).join("");
-  const canAct = !live || st.connected;
-  $("lidsrc").querySelectorAll("button").forEach(x => { x.disabled = !canAct; x.setAttribute("aria-pressed", x.dataset.v === (live ? st.src : st.sim.src)); });
-  $("newPen").disabled = $("charged").disabled = !canAct;
-  $("startClock").disabled = !canAct || st.breach;
-  $("startClock").textContent = st.breach ? "14-day clock is running" : "Start 14-day clock now";
-  const perm = "Notification" in window ? Notification.permission : "unsupported";
-  $("notifBtn").textContent = perm === "granted" ? "Phone alerts are on" : perm === "denied" ? "Alerts blocked in browser settings" : perm === "unsupported" ? "Alerts not supported here" : "Turn on phone alerts";
-  $("notifBtn").disabled = perm !== "default";
-  $("wakeBtn").textContent = wake ? "Screen stays on ✓ (tap to stop)" : "Keep screen on while monitoring";
-  $("wakeBtn").disabled = !("wakeLock" in navigator);
-}
-
-function drawChart() {
-  const svg = $("chart"), w = svg.clientWidth || 300, h = 110, lo = -5, hi = 35;
-  const y = v => h - ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * h;
-  const x = ts => w - ((S.now - ts) / SIX_H) * w;
-  // Break the line where readings are missing for more than 15 minutes.
-  let d = "", prev = null;
-  for (const p of S.hist) {
-    d += (prev && p.ts - prev.ts <= 15 * 60e3 ? "L" : "M") + x(p.ts).toFixed(1) + "," + y(p.t).toFixed(1);
-    prev = p;
-  }
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  svg.innerHTML = `<rect x="0" y="${y(8)}" width="${w}" height="${y(2) - y(8)}" fill="var(--ok)" opacity=".14"/>
-  <line x1="0" x2="${w}" y1="${y(25)}" y2="${y(25)}" stroke="var(--warn)" stroke-dasharray="4 4"/>
-  <text x="4" y="${y(25) - 4}" font-size="12" fill="var(--warn)">25°C limit</text>
-  <text x="4" y="${y(8) - 4}" font-size="12" fill="var(--soft)">2–8°C</text>
-  ${d ? `<path d="${d}" fill="none" stroke="var(--ice)" stroke-width="2.5" stroke-linejoin="round"/>` : ""}`;
-}
-new ResizeObserver(drawChart).observe($("chart"));
-
-/* =========================================================================
-   CONTROLS
-   ========================================================================= */
-function seg(id, cb) {
-  $(id).addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b || b.disabled) return;
-    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    cb(b.dataset.v); render();
-  });
-}
-function syncSeg(id, val) { $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v) === String(val))); }
-
-// mode
-function setMode(m) {
-  if (m === "demo" && dev) disconnect();
-  S = m === "live" ? L : D;
-  if (S === L) L.now = Date.now();
-  syncSeg("mode", m);
-  try { localStorage.setItem("cryoshield-mode", m); } catch {}
-  render();
-}
-seg("mode", setMode);
-
-// simulator panel
-seg("power", v => { D.sim.src = v; add(D, "Power: " + (v === "Off" ? "off" : v === "USB" ? "wall USB" : v.toLowerCase())); });
-seg("speed", v => { D.sim.speed = Number(v); });
-seg("gel", v => { D.sim.useGel = Number(v); add(D, v === "1" ? "Backup gel loaded" : "Backup gel removed"); });
-$("out").addEventListener("input", e => { D.sim.out = +e.target.value; $("outv").textContent = D.sim.out + "°C"; });
-$("pause").addEventListener("click", () => { D.sim.paused = !D.sim.paused; $("pause").textContent = D.sim.paused ? "Resume" : "Pause"; });
-function resetDemo() {
-  const {out, speed, useGel, src} = D.sim;
-  D = newDemo({out, speed, useGel, src});
-  if (document.body.dataset.mode === "demo") S = D;
-  render();
-}
-$("reset").addEventListener("click", resetDemo);
-
-// connect / disconnect
-$("connectBig").addEventListener("click", connect);
-$("connectBtn").addEventListener("click", connect);
-$("disconnectBtn").addEventListener("click", disconnect);
-
-// lid tab actions
-seg("lidsrc", async v => {
-  if (S === D) { D.sim.src = v; syncSeg("power", v); add(D, "Power: " + srcLabel(v)); return; }
-  try { await sendCmd(0x04, [SRC_CODES[v]]); } catch (e) { showMsg("lidmsg", "Couldn't send: " + e.message); }
-});
-$("newPen").addEventListener("click", async () => {
-  if (!confirm("Start fresh for a new pen? This clears the heat record and the 14-day clock.")) return;
-  if (S === D) { resetDemo(); return; }
-  try {
-    await sendCmd(0x03);
-    Object.assign(L, {breach: false, breachAt: null, breachUnknown: false, froze: false, gapMs: null});
-    add(L, "New pen loaded — records cleared");
-    render();
-  } catch (e) { showMsg("lidmsg", "Couldn't send: " + e.message); }
-});
-// No wax indicator: if the pen may have got warm while nothing was watching, start the clock by hand.
-$("startClock").addEventListener("click", async () => {
-  if (!confirm("Start the 14-day room-temperature clock now? Do this if the pen may have been above 25°C, or was taken out to warm up.")) return;
-  if (S === D) { D.breach = true; D.breachAt = D.now; add(D, "14-day clock started by hand"); render(); return; }
-  try { await sendCmd(0x06); add(L, "14-day clock started by hand"); } catch (e) { showMsg("lidmsg", "Couldn't send: " + e.message); }
-});
-$("charged").addEventListener("click", async () => {
-  if (S === D) { D.batt = 100; add(D, "Power bank charged to 100%"); render(); return; }
-  try { await sendCmd(0x05); add(L, "Power bank marked as fully charged"); } catch (e) { showMsg("lidmsg", "Couldn't send: " + e.message); }
-});
-$("notifBtn").addEventListener("click", async () => {
-  try { await Notification.requestPermission(); } catch {}
-  render();
-});
-
-// keep the screen on (Android Chrome stops pages in the background, so alerts need the page awake)
-let wakeWanted = false, wake = null;
-async function setWake(on) {
-  wakeWanted = on;
-  if (on) {
-    try { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; render(); }); }
-    catch (e) { wakeWanted = false; showMsg("lidmsg", "Couldn't keep the screen on: " + e.message); }
-  } else { await wake?.release(); wake = null; }
-  render();
-}
-$("wakeBtn").addEventListener("click", () => setWake(!wake));
-document.addEventListener("visibilitychange", () => { if (wakeWanted && !wake && document.visibilityState === "visible") setWake(true); });
-
-// tabs
-const TABS = [["t-home", "home"], ["t-hist", "hist"], ["t-lid", "lid"]];
-for (const [t, p] of TABS) $(t).addEventListener("click", () => {
-  for (const [t2, p2] of TABS) { $(p2).classList.toggle("hide", p2 !== p); $(t2).setAttribute("aria-selected", p2 === p); }
-});
-
-/* =========================================================================
-   START
-   ========================================================================= */
-let L = load();
-let D = newDemo();
-for (let i = 0; i < 72; i++) simStep(5);      // warm up the demo so its chart opens mid-use
-D.batt = 94;
-let S = D;
-const savedMode = (() => { try { return localStorage.getItem("cryoshield-mode"); } catch { return null; } })();
-setMode(savedMode || (navigator.bluetooth ? "live" : "demo"));
-
-// demo clock: runs the simulator twice a second
-setInterval(() => {
-  if (S !== D || D.sim.paused) return;
-  const sub = Math.max(1, Math.round(D.sim.speed / 2));
-  for (let i = 0; i < sub; i++) simStep(D.sim.speed / sub / 2);
-  checkAlerts(D); render();
-}, 500);
-// live clock: once a second, check alerts (e.g. "disconnected for a minute")
-setInterval(() => {
-  L.now = Date.now();
-  checkAlerts(L);
-  if (S === L) render();
-}, 1000);
-
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
-
-// Handy for testing in the browser console (e.g. feeding a fake packet).
-window.CryoShield = {decodeStatus, applyStatus, onHist, get L() { return L; }, get S() { return S; }, render};
-</script>
+<footer class="site-foot"><div class="wrap">
+  <div>
+    <a class="brand" href="index.html"><img src="logo.svg" alt="">CryoShield</a>
+    <p>A portable, actively cooled carrier for biologic autoinjector pens. A student project for the 2026–27 Conrad Challenge, Health Sciences category.</p>
+  </div>
+  <div><h4>Explore</h4><ul>
+    <li><a href="product.html">The Product</a></li><li><a href="impact.html">Why It Matters</a></li><li><a href="team.html">Our Team</a></li></ul></div>
+  <div><h4>Contact</h4><ul>
+    <li><a href="team.html#contact">Contact the team</a></li><li><a href="https://conrad.spacecenter.org/">Conrad Challenge</a></li></ul></div>
+  <p class="fine">CryoShield is a prototype and has not been reviewed or approved by the FDA. Always follow your pharmacist's storage instructions. Dupixent is a registered trademark of Sanofi and Regeneron; CryoShield is not affiliated with either company. Website built with help from Claude, an AI assistant made by Anthropic. <em class="todo">[Team: describe how you used AI and cite it in your submission]</em></p>
+</div></footer>
 </body>
 </html>

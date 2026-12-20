@@ -1,11 +1,30 @@
-# CryoShield: lid firmware + phone app
+# CryoShield
+
+Team and product website for CryoShield, our 2026–27 Conrad Challenge (Health Sciences) entry,
+plus the firmware for the cooling cap.
+
+**Website:** https://ethanthemusician.github.io/cryoshield/
 
 ```
 cryoshield/
-  firmware/cryoshield_lid/cryoshield_lid.ino   ESP32 code for the lid (Arduino IDE)
-  docs/index.html                               the app (Live lid over Bluetooth + Demo simulator)
-  docs/sw.js, manifest.json, icon.svg           let it install on a phone and show alerts
+  docs/                                         the website (GitHub Pages serves this folder)
+    index.html, product.html, impact.html, team.html
+    styles.css, logo.svg, cutaway.svg
+  firmware/cryoshield_lid/cryoshield_lid.ino    ESP32 code for the cap (Arduino IDE)
+  app-prototype/                                phone app prototype, on hold (not on the website)
 ```
+
+## Editing the website
+
+- Each page is a plain HTML file in `docs/`. Open it in any text editor, change the words, save, then
+  commit and push. The live site updates about a minute later.
+- Text in **yellow** on the site (`<em class="todo">[...]</em>` in the HTML) is something the team still
+  needs to fill in: names, photos, test results, statistics with sources. Search the files for
+  `class="todo"` to find every one, and delete the `<em class="todo">` wrapper once it's filled in.
+- Dashed boxes are photo and video slots. Replace a `<div class="slot ...">...</div>` with an `<img>`
+  or your video's embed code.
+- Conrad's rules say AI help must be cited. The footer credits the AI used to build the site; mention
+  it in your submission too.
 
 ## 1. Wiring (ESP32 DevKit)
 
@@ -34,15 +53,14 @@ If you use an Arduino instead of an ESP32: a classic Uno has no Bluetooth, so th
 **Check Bluetooth before the app:** install the free **nRF Connect** app on a phone, scan, and you should
 see "CryoShield". Connect and you'll see the service ending in `5070` with three characteristics.
 
-## 3. Run the app
+## 3. App prototype (on hold, not part of the website)
 
 Web Bluetooth only works on a secure web address (https) or on `localhost`, and not inside another page
 (so not inside the claude.ai artifact preview).
 
-- **On this computer:** in this folder run `python -m http.server 8767 --directory docs` and open
+- **On this computer:** in this folder run `python -m http.server 8767 --directory app-prototype` and open
   http://localhost:8767 in Chrome or Edge.
-- **On a phone:** open https://ethanthemusician.github.io/cryoshield/ in
-  **Chrome on Android**, then menu → *Add to Home screen*. On iPhone, open it in the free **Bluefy** browser.
+- It is no longer published online; the website replaced it.
 
 Then: Live lid → **Connect to lid** → pick "CryoShield". On the Lid tab, turn on phone alerts and
 "Keep screen on while monitoring".
