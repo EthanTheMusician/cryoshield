@@ -126,7 +126,10 @@ table.compare{width:100%;border-collapse:collapse;font-size:16px;background:#fff
 }
 @media (max-width:600px){
   .grid-3,.steps,.values,.facts{grid-template-columns:1fr}
-  .site-head .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:8px}
+  .site-head{position:static}
+  .site-head .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:4px}
+  .nav a{padding:6px 8px;font-size:14px}
+  .brand{font-size:20px}.brand img{width:30px;height:30px}
   .nav{margin-left:0;flex-wrap:wrap}
   section{padding:64px 0}
 }
