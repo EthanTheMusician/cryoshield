@@ -84,26 +84,20 @@ table.compare{width:100%;border-collapse:collapse;font-size:16px;background:#fff
 .callout ul{margin:0;padding-left:20px}.callout li{margin:4px 0}
 
 /* team */
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.person{text-align:center}
-.person .photo{aspect-ratio:1;border-radius:50%;background:var(--frost);display:grid;place-items:center;color:var(--soft);font-size:14px;margin:0 auto 16px;width:160px;border:2px dashed var(--line)}
-.person p{color:var(--soft);font-size:15px;margin:0}
 .values{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .timeline{border-left:3px solid var(--line);margin:0;padding:0 0 0 28px;list-style:none}
 .timeline li{position:relative;padding-bottom:28px}
 .timeline li::before{content:"";position:absolute;left:-37px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--ice);border:3px solid #fff;box-shadow:0 0 0 2px var(--ice)}
 .timeline li.next::before{background:#fff}
-.timeline time{font-weight:700;color:var(--ice-dark);font-size:15px}
+.timeline .status{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.timeline li.next .status{color:var(--ice-dark)}
+.timeline h3{margin:2px 0 4px}
 .timeline p{margin:2px 0 0;color:var(--soft)}
 
-/* photo / video slots the team still needs to fill */
-.slot{aspect-ratio:16/9;border:2px dashed #9cc9d8;border-radius:var(--radius);background:var(--frost-2);display:grid;place-items:center;text-align:center;color:var(--soft);padding:20px;font-size:15px}
-.slot.square{aspect-ratio:4/3}
-/* TEXT THE TEAM STILL NEEDS TO FILL IN — highlighted so nothing is missed */
-.todo{background:#fff3b0;color:#5c4a00;border-radius:4px;padding:0 4px;font-style:normal}
 
 /* CTA band */
 .cta{background:var(--navy);color:#e8f6fb;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.cta h2{color:#fff}
 .cta p{color:#b9dbe7;margin:0}
 .cta .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 
@@ -133,3 +127,24 @@ table.compare{width:100%;border-collapse:collapse;font-size:16px;background:#fff
   .nav{margin-left:0;flex-wrap:wrap}
   section{padding:64px 0}
 }
+
+/* polish */
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(6,34,46,.35)}
+.hero-fig{margin:0;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.diagram{margin:0}
+.diagram img{display:block;width:100%}
+.feature{padding:36px;background:linear-gradient(160deg,#fff 0%,var(--frost-2) 100%)}
+.feature:hover{transform:none;box-shadow:none}
+.checks{list-style:none;margin:16px 0 0;padding:0}
+.checks li{position:relative;padding:10px 0 10px 38px;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat}
+.stack{display:flex;flex-direction:column;gap:20px}
+.statement{margin:0;font-size:24px;line-height:1.3}
+.callout .source{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.big-num b{display:block;font:700 30px "Space Grotesk",sans-serif;color:var(--ice-dark);margin-bottom:8px}
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line)}
+.compare td:first-child{font-weight:600}
+.values .card h3{font-size:20px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}

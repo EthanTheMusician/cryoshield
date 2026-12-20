@@ -18,11 +18,8 @@ cryoshield/
 
 - Each page is a plain HTML file in `docs/`. Open it in any text editor, change the words, save, then
   commit and push. The live site updates about a minute later.
-- Text in **yellow** on the site (`<em class="todo">[...]</em>` in the HTML) is something the team still
-  needs to fill in: names, photos, test results, statistics with sources. Search the files for
-  `class="todo"` to find every one, and delete the `<em class="todo">` wrapper once it's filled in.
-- Dashed boxes are photo and video slots. Replace a `<div class="slot ...">...</div>` with an `<img>`
-  or your video's embed code.
+- To add photos, team members or your Innovation Video later, add an `<img>` or the video's embed code
+  inside any `<section>`; the styles are in `docs/styles.css`.
 - Conrad's rules say AI help must be cited. The footer credits the AI used to build the site; mention
   it in your submission too.
 
