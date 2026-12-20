@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CryoShield logo">
-  <path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12Z" fill="#06222e"/>
-  <path d="M32 9 51 16v14c0 12-8 21-19 25-11-4-19-13-19-25V16Z" fill="#28b7e0"/>
-  <g stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none">
-    <path d="M32 18v26M21 24.5l22 13M21 37.5l22-13"/>
-    <path d="M28.5 20.5 32 24l3.5-3.5M28.5 41.5 32 38l3.5 3.5"/>
-  </g>
-</svg>

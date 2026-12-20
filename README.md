@@ -9,7 +9,7 @@ plus the firmware for the cooling cap.
 cryoshield/
   docs/                                         the website (GitHub Pages serves this folder)
     index.html, product.html, impact.html, team.html
-    styles.css, logo.svg, cutaway.svg
+    styles.css, team-logo.png, mark.png, cutaway.svg
   firmware/cryoshield_lid/cryoshield_lid.ino    ESP32 code for the cap (Arduino IDE)
   app-prototype/                                phone app prototype, on hold (not on the website)
 ```
