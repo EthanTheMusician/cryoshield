@@ -152,9 +152,7 @@ table.compare{width:100%;border-collapse:collapse;font-size:16px;background:#fff
 /* team brand */
 .team-name{font-family:Cinzel,Georgia,serif;letter-spacing:.06em}
 h1 .team-name{font-size:.86em}
-.team-hero .wrap{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
-.team-hero .badge{width:300px;height:300px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
 .foot-brand{display:flex;gap:18px;align-items:flex-start}
-.foot-brand img{width:92px;height:92px;flex:none}
+.foot-brand img{width:56px;height:56px;flex:none}
 .foot-brand .brand{margin-bottom:6px}
-@media (max-width:900px){.team-hero .wrap{grid-template-columns:1fr}.team-hero .badge{width:200px;height:200px}}
+.page-hero .kicker{color:var(--ice)}
