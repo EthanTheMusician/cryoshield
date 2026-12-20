@@ -129,7 +129,7 @@ body[data-mode=live] .demo-only,body[data-mode=demo] .live-only{display:none!imp
         <div class="tile"><small>Power</small><b id="src">—</b></div>
         <div class="tile"><small>Battery</small><b id="batt">—</b><div class="meter"><i id="battbar" style="width:0%"></i></div></div>
         <div class="tile"><small>Est. time left</small><b id="left">—</b></div>
-        <div class="tile"><small>Heat indicator</small><b id="wax">Clear</b></div>
+        <div class="tile"><small>Above 25°C?</small><b id="heat">Never</b></div>
         <div class="tile"><small>14-day clock</small><b id="clock14">Not started</b></div>
       </div>
       <div class="chartbox"><h3>Last 6 hours</h3><svg id="chart" aria-label="Chamber temperature over the last 6 hours"></svg></div>
@@ -161,6 +161,7 @@ body[data-mode=live] .demo-only,body[data-mode=demo] .live-only{display:none!imp
       <div class="stack">
         <h3>Actions</h3>
         <button class="btn" id="newPen">New pen loaded</button>
+        <button class="btn" id="startClock">Start 14-day clock now</button>
         <button class="btn" id="charged">Power bank fully charged</button>
         <button class="btn" id="notifBtn">Turn on phone alerts</button>
         <button class="btn" id="wakeBtn">Keep screen on while monitoring</button>
@@ -210,7 +211,7 @@ body[data-mode=live] .demo-only,body[data-mode=demo] .live-only{display:none!imp
         <button class="btn" id="pause">Pause</button>
         <button class="btn main" id="reset">Reset with fresh pen</button>
       </div>
-      <p class="note">Model: insulation leak, a Peltier that switches on above 6°C and off below 3°C, roughly 37 Wh of battery, and gel that absorbs heat until it melts. Numbers are placeholders until real tests.</p>
+      <p class="note">Model: insulation leak, Peltier elements in the cap that switch on above 6°C and off below 3°C, roughly 37 Wh of battery, and gel that absorbs heat until it melts. Numbers are placeholders until real tests.</p>
     </div>
 
     <div class="live-only">
@@ -250,7 +251,7 @@ const STORE = "cryoshield-live-v1";
 function blank() {
   return {t: null, sensorErr: false, on: false, src: "Unknown", batt: null, battMeasured: false,
     powerW: 0, powerLog: [], breach: false, breachAt: null, breachUnknown: false, froze: false,
-    maxT: null, checkWax: false, warmSince: null, hist: [], log: [], connected: false,
+    maxT: null, gapMs: null, warmSince: null, hist: [], log: [], connected: false,
     hadConnection: false, discAt: null, lastPacket: null, lastSeen: null, now: Date.now(),
     alerts: {}, band: null};
 }
@@ -285,10 +286,10 @@ function computeAlerts(st) {
   }
   if (on && st.sensorErr) A.sensor = ["Sensor error", "The lid can't read the temperature, so cooling is paused for safety."];
   if (st.froze) A.froze = ["Went below 0°C", "The pen may have frozen. Check with a pharmacist before using it."];
-  if (st.breach) A.breach = ["Heat indicator tripped", "The chamber went above 25°C. The 14-day room-temperature clock has started."];
+  if (st.breach) A.breach = ["14-day clock started", "The chamber went above 25°C, or the clock was started by hand. Use the pen within 14 days."];
   if (on && st.src === "Battery" && st.batt != null && st.batt < 20) A.batt = ["Battery low", `Power bank at ${Math.round(st.batt)}%. Plug in or use solar.`];
   if (st.hadConnection && !on && st.discAt != null && st.now - st.discAt > 60e3) A.disc = ["Lid disconnected", "No contact for over a minute. Readings and alerts are paused."];
-  if (st.checkWax) A.wax = ["Check the wax indicator", "The lid was off or restarted while you were away, so it may have missed heat. Look at the wax indicator."];
+  if (st.gapMs && !st.breach) A.gap = ["Unmonitored gap", `The lid had no power for up to ${fmtDur(st.gapMs)}, so the temperature then is unknown. If the pen could have got warm, start the 14-day clock on the Lid tab.`];
   return A;
 }
 function checkAlerts(st) {
@@ -335,10 +336,10 @@ function simStep(dt) {           // dt in minutes
   if (M.src === "Battery") D.batt = Math.max(0, D.batt - D.powerW * dt / 60 / 37 * 100);
   D.now += dt * 60000;
   if (lidOn) {
-    if (!D.connected) { D.connected = true; D.checkWax = true; add(D, "Lid back on after being off. Check the wax heat indicator."); }
+    if (!D.connected) { const g = D.now - D.discAt; D.connected = true; D.gapMs = (D.gapMs || 0) + g; add(D, `Lid back on after ${fmtDur(g)} without power — temperature during that time is unknown`); }
     D.t = M.t; D.src = M.src; D.lastPacket = D.now;
     if (D.maxT == null || D.t > D.maxT) D.maxT = D.t;
-    if (!D.breach && D.t > 25) { D.breach = true; D.breachAt = D.now; add(D, "Above 25°C — heat indicator tripped, 14-day clock started"); }
+    if (!D.breach && D.t > 25) { D.breach = true; D.breachAt = D.now; add(D, "Above 25°C — 14-day clock started"); }
     if (!D.froze && D.t < 0) { D.froze = true; add(D, "Below 0°C — the pen may have frozen"); }
     pushHist(D, D.now, D.t, 5 * 60000);
     onReading(D);
@@ -381,7 +382,7 @@ function applyStatus(d) {
   if (d.src !== st.src && st.src !== "Unknown") add(st, "Power source: " + srcLabel(d.src));
   Object.assign(st, {t: d.t, sensorErr: d.sensorErr, on: d.on, src: d.src, batt: d.batt,
     battMeasured: d.battMeasured, powerW: d.powerW, maxT: d.maxT, uptime: d.uptime, clockSet: d.clockSet});
-  if (d.breach && !st.breach) add(st, "Lid saw above 25°C — heat indicator should be tripped, 14-day clock started");
+  if (d.breach && !st.breach) add(st, "Above 25°C — 14-day clock started");
   st.breach = d.breach; st.breachUnknown = d.breachUnix === 1; st.breachAt = d.breachUnix > 1 ? d.breachUnix * 1000 : null;
   if (d.froze && !st.froze) add(st, "Lid saw below 0°C — the pen may have frozen");
   st.froze = d.froze;
@@ -476,8 +477,9 @@ async function attach() {
   $("rawhex").textContent = hexOf(v);
   // If the lid has been on for less time than we were away, it restarted: it may have lost power.
   if (awayMs != null && first.uptime * 1000 < awayMs - 60000) {
-    L.checkWax = true;
-    add(L, "The lid restarted while the phone was away, so it may have lost power. Check the wax heat indicator.");
+    const g = awayMs - first.uptime * 1000;   // the longest it could have been off
+    L.gapMs = (L.gapMs || 0) + g;
+    add(L, `The lid restarted while the phone was away, so it may have had no power for up to ${fmtDur(g)}. Temperature during that time is unknown.`);
   }
   applyStatus(first);
   // Ask for the readings we missed (at least the last 6 hours, at most 14 days).
@@ -509,7 +511,7 @@ function disconnect() {
 }
 
 // ---------- saving the live log on this phone ----------
-const KEEP = ["hist", "log", "lastSeen", "checkWax", "devName", "t", "src", "batt", "battMeasured", "breach", "breachAt", "breachUnknown", "froze", "maxT", "lastPacket"];
+const KEEP = ["hist", "log", "lastSeen", "gapMs", "devName", "t", "src", "batt", "battMeasured", "breach", "breachAt", "breachUnknown", "froze", "maxT", "lastPacket"];
 function save() {
   L.savedAt = Date.now();
   try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, L[k]])))); } catch {}
@@ -529,6 +531,7 @@ function fmt(ts) {
   const hm = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
   return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString([], {month: "short", day: "numeric"}) + " " + hm;
 }
+function fmtDur(ms) { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + " min" : (m / 60).toFixed(1) + " h"; }
 function showMsg(id, txt) { const m = $(id); m.textContent = txt; m.hidden = !txt; }
 
 function timeLeft(st) {
@@ -579,7 +582,7 @@ function render() {
   $("battbar").style.width = (st.batt || 0) + "%";
   $("battbar").style.background = st.batt != null && st.batt < 20 ? "var(--warn)" : "var(--ok)";
   $("left").textContent = timeLeft(st);
-  $("wax").textContent = st.checkWax ? "Check it" : st.breach ? "Tripped" : "Clear";
+  $("heat").textContent = st.breach ? "Yes" : st.gapMs ? "Unknown gap" : "Never";
   let c14 = "Not started";
   if (st.breachAt != null) { const left = 14 - (st.now - st.breachAt) / 864e5; c14 = left > 0 ? left.toFixed(1) + " days left" : "Expired"; }
   else if (st.breachUnknown) c14 = "Started (time unknown)";
@@ -616,6 +619,8 @@ function render() {
   const canAct = !live || st.connected;
   $("lidsrc").querySelectorAll("button").forEach(x => { x.disabled = !canAct; x.setAttribute("aria-pressed", x.dataset.v === (live ? st.src : st.sim.src)); });
   $("newPen").disabled = $("charged").disabled = !canAct;
+  $("startClock").disabled = !canAct || st.breach;
+  $("startClock").textContent = st.breach ? "14-day clock is running" : "Start 14-day clock now";
   const perm = "Notification" in window ? Notification.permission : "unsupported";
   $("notifBtn").textContent = perm === "granted" ? "Phone alerts are on" : perm === "denied" ? "Alerts blocked in browser settings" : perm === "unsupported" ? "Alerts not supported here" : "Turn on phone alerts";
   $("notifBtn").disabled = perm !== "default";
@@ -694,10 +699,16 @@ $("newPen").addEventListener("click", async () => {
   if (S === D) { resetDemo(); return; }
   try {
     await sendCmd(0x03);
-    Object.assign(L, {breach: false, breachAt: null, breachUnknown: false, froze: false, checkWax: false});
+    Object.assign(L, {breach: false, breachAt: null, breachUnknown: false, froze: false, gapMs: null});
     add(L, "New pen loaded — records cleared");
     render();
   } catch (e) { showMsg("lidmsg", "Couldn't send: " + e.message); }
+});
+// No wax indicator: if the pen may have got warm while nothing was watching, start the clock by hand.
+$("startClock").addEventListener("click", async () => {
+  if (!confirm("Start the 14-day room-temperature clock now? Do this if the pen may have been above 25°C, or was taken out to warm up.")) return;
+  if (S === D) { D.breach = true; D.breachAt = D.now; add(D, "14-day clock started by hand"); render(); return; }
+  try { await sendCmd(0x06); add(L, "14-day clock started by hand"); } catch (e) { showMsg("lidmsg", "Couldn't send: " + e.message); }
 });
 $("charged").addEventListener("click", async () => {
   if (S === D) { D.batt = 100; add(D, "Power bank charged to 100%"); render(); return; }

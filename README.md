@@ -12,13 +12,15 @@ cryoshield/
 | Part | ESP32 pin | Notes |
 |---|---|---|
 | DS18B20 data | GPIO 4 | 4.7 kΩ resistor between data and 3.3 V. Power from 3.3 V + GND |
-| Peltier switch | GPIO 26 | To the gate of a **logic-level** MOSFET (e.g. IRLZ44N) or a relay module. Never power the Peltier from the ESP32 pin itself |
-| Fan switch | GPIO 27 | Second MOSFET. Set `PIN_FAN = -1` if the fan is wired with the Peltier |
+| Peltier elements (in the cap) | GPIO 26 and 33 | Each pin goes to the gate of a **logic-level** MOSFET (e.g. IRLZ44N) that switches one element. If all elements share one MOSFET, use just GPIO 26 and set `PELTIER_PINS[] = { 26 }`. Never power a Peltier from an ESP32 pin itself |
+| Fan switch | GPIO 27 | Another MOSFET for the heat-sink fan. Set `PIN_FAN = -1` if the fan is wired with the Peltiers |
 | Active buzzer (optional) | GPIO 25 | Set `PIN_BUZZER = -1` if none |
 | OLED SSD1306 128×64 | SDA 21, SCL 22 | I2C address 0x3C |
 | INA219 (optional, ~$3) | SDA 21, SCL 22 | Put it in the 5 V line from the power bank. Without it, battery % is a guess |
 
-Pin numbers are at the top of the `.ino` file; change them there if your wiring differs.
+Pin numbers are at the top of the `.ino` file; change them there if your wiring differs. Also set
+`NUM_PELTIERS` and `WATTS_PER_PELTIER` there: without an INA219 they're used to guess battery use.
+All the elements switch on and off together.
 If you use an Arduino instead of an ESP32: a classic Uno has no Bluetooth, so this won't work on it.
 
 ## 2. Put the firmware on the ESP32
@@ -75,6 +77,7 @@ then packets of `index (2) | up to 8 temperatures × 100 (2 each)`, oldest first
 | `03` | New pen loaded: clear the over-25 °C record, freeze record and highest temperature |
 | `04` + source (1) | Set power source (0 battery, 1 wall, 2 solar) |
 | `05` | Power bank is fully charged again (battery back to 100%) |
+| `06` | Start the 14-day clock now (by hand) |
 
 ## 5. Known limits
 
@@ -84,5 +87,6 @@ then packets of `index (2) | up to 8 temperatures × 100 (2 each)`, oldest first
   since you last pressed "Power bank fully charged". With an INA219 that's measured; without it it's a guess.
 - The lid's history lives in memory, so it's lost if the lid loses power. The over-25 °C and freeze
   records, highest temperature and battery count are saved in flash and survive.
-- If the lid loses power, it can't see the temperature. That's why the app asks you to check the wax
-  indicator after the lid restarts.
+- There is no wax indicator, so the ESP32 is the only record of heat. If it loses power it can't see
+  the temperature. The app then shows an **unmonitored gap** with its length (up to how long the lid
+  could have been off), and the Lid tab has **Start 14-day clock now** for when the pen may have got warm.

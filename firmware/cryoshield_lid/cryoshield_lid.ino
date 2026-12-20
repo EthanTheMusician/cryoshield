@@ -1,18 +1,22 @@
 /*
-  CryoShield lid firmware  (ESP32, Arduino IDE)
+  CryoShield lid (cap) firmware  (ESP32, Arduino IDE)
   ------------------------------------------------------------
   What this program does, in plain words:
     1. Reads the chamber temperature from the DS18B20 sensor once a second.
-    2. Runs the thermostat: Peltier ON above 6 °C, OFF below 3 °C.
-       This works with or without a phone. The phone only watches.
+    2. Runs the thermostat: the Peltier elements in the cap go ON above 6 °C
+       and OFF below 3 °C. This works with or without a phone. The phone only watches.
     3. Keeps its own records: highest temperature, whether it ever went over
        25 °C (and when), whether it ever froze, and one reading every 5 minutes
        for the last 14 days.
     4. Estimates how much power-bank charge is left (measured with an INA219
        current sensor if you fitted one, otherwise estimated from how often the
-       Peltier runs).
+       Peltier elements run).
     5. Shows everything on the OLED and beeps a buzzer if something is wrong.
     6. Shares all of this with the CryoShield app over Bluetooth Low Energy.
+
+  There is no wax indicator, so this board is the ONLY record of whether the
+  pen got too warm. If the board loses power it can't watch the temperature;
+  the app warns about those unmonitored gaps.
 
   Libraries to install (Arduino IDE > Tools > Manage Libraries):
     - OneWire                (Paul Stoffregen)
@@ -40,8 +44,12 @@
 
 // ===================== PINS (change to match your wiring) =====================
 const int PIN_TEMP   = 4;   // DS18B20 data wire (needs a 4.7 kΩ resistor to 3.3 V)
-const int PIN_COOLER = 26;  // goes to the MOSFET / relay that switches the Peltier
-const int PIN_FAN    = 27;  // MOSFET for the fan. Set to -1 if the fan is wired with the Peltier
+// Peltier elements in the cap. List one pin per MOSFET. They all switch on and off together.
+//   - If all elements share one MOSFET (wired in parallel), list just one pin: { 26 }
+//   - With a MOSFET for each element (less current through each one):     { 26, 33 }
+const int PELTIER_PINS[] = { 26, 33 };
+const int NUM_PELTIER_PINS = sizeof(PELTIER_PINS) / sizeof(PELTIER_PINS[0]);
+const int PIN_FAN    = 27;  // MOSFET for the heat-sink fan. Set to -1 if the fan is wired with the Peltiers
 const int PIN_BUZZER = 25;  // ACTIVE buzzer (+ to this pin). Set to -1 if you have none
 // The OLED and the INA219 share the I2C pins: SDA = 21, SCL = 22.
 
@@ -50,16 +58,21 @@ const float COOL_ON_C   = 6.0;   // thermostat turns cooling on above this
 const float COOL_OFF_C  = 3.0;   // ...and off below this
 const float SAFE_LOW_C  = 2.0;   // Dupixent storage range is 2–8 °C
 const float SAFE_HIGH_C = 8.0;
-const float BREACH_C    = 25.0;  // never above 25 °C (same as the wax indicator)
+const float BREACH_C    = 25.0;  // never above 25 °C: going over starts the 14-day clock
 const float FREEZE_C    = 0.0;   // never freeze
 
 const float USABLE_WH     = 31.0; // 10,000 mAh x 3.7 V = 37 Wh, about 85% reaches the USB output
-const float EST_COOLING_W = 7.0;  // guess used when there is no INA219: Peltier + fan running
+// Guesses used only when there is no INA219 to measure power. Change them after you
+// measure your elements (volts x amps). Cooling power = elements x watts each + fan.
+const int   NUM_PELTIERS    = 2;    // how many Peltier elements are in the cap
+const float WATTS_PER_PELTIER = 3.5;
+const float FAN_W           = 0.5;
+const float EST_COOLING_W = NUM_PELTIERS * WATTS_PER_PELTIER + FAN_W;
 const float EST_IDLE_W    = 0.5;  // guess: ESP32 + OLED + sensor only
 
 const uint32_t LOG_EVERY_S  = 300;   // store one reading every 5 minutes
 const int      HISTORY_LEN  = 4032;  // 14 days x 288 readings a day (8 KB of memory)
-const uint32_t FAN_AFTER_MS = 60000; // keep the fan on 1 minute after the Peltier stops
+const uint32_t FAN_AFTER_MS = 60000; // keep the fan on 1 minute after the Peltiers stop
 
 // ===================== BLUETOOTH IDs (must match the app) =====================
 #define DEVICE_NAME  "CryoShield"
@@ -290,6 +303,15 @@ void handleCommand() {
     case 0x05:  // fresh, fully charged power bank plugged in
       whUsed = 0; saveEnergy();
       break;
+    case 0x06:  // start the 14-day clock by hand (e.g. the pen may have got warm while unmonitored)
+      if (!breach) {
+        breach = true;
+        if (clockSet) breachUnix = (uint32_t)(unixOffset + uptimeS());
+        else { breachUnix = 1; breachNeedsTime = true; breachUptime = uptimeS(); }
+        saveRecords();
+        Serial.println("14-day clock started by phone");
+      }
+      break;
   }
   sendStatus();
 }
@@ -312,7 +334,7 @@ void runThermostat() {
   if (!sensorOk)                       cooling = false;  // safest choice: never run blind (could freeze the pen)
   else if (!cooling && tempC > COOL_ON_C)  cooling = true;
   else if (cooling && tempC < COOL_OFF_C)  cooling = false;
-  digitalWrite(PIN_COOLER, cooling ? HIGH : LOW);
+  for (int i = 0; i < NUM_PELTIER_PINS; i++) digitalWrite(PELTIER_PINS[i], cooling ? HIGH : LOW);
 
   if (cooling) lastCoolingMs = millis();
   fanOn = cooling || (lastCoolingMs && millis() - lastCoolingMs < FAN_AFTER_MS);
@@ -406,7 +428,7 @@ void updateBuzzer() {
 // ===================== SETUP + LOOP =====================
 void setup() {
   Serial.begin(115200);
-  pinMode(PIN_COOLER, OUTPUT); digitalWrite(PIN_COOLER, LOW);
+  for (int i = 0; i < NUM_PELTIER_PINS; i++) { pinMode(PELTIER_PINS[i], OUTPUT); digitalWrite(PELTIER_PINS[i], LOW); }
   if (PIN_FAN >= 0)    { pinMode(PIN_FAN, OUTPUT);    digitalWrite(PIN_FAN, LOW); }
   if (PIN_BUZZER >= 0) { pinMode(PIN_BUZZER, OUTPUT); digitalWrite(PIN_BUZZER, LOW); }
 
