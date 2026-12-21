@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="t d" font-family="Inter, Segoe UI, system-ui, sans-serif">
+<title id="t">CryoShield cutaway diagram</title>
+<desc id="d">Side cutaway of the CryoShield carrier. The cap holds heat sinks, a fan, an ESP32 microcontroller, an OLED display and Peltier elements whose cold side faces down into the chamber. The body has insulated foam walls, optional gel packs, a honeycomb insert and a bubble-wrap-lined cell that holds one autoinjector pen, with a temperature sensor next to it.</desc>
+<defs><pattern id="foam" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbf6e9"/><circle cx="3" cy="3" r="1.3" fill="#eadfbf"/><circle cx="8" cy="7" r="1" fill="#eadfbf"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#3fb4e6"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e0246b"/></marker></defs>
+<path d="M330 70 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#e0246b" stroke-width="2.5" opacity=".7" marker-end="url(#ahr)"/>
+<path d="M400 70 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#e0246b" stroke-width="2.5" opacity=".7" marker-end="url(#ahr)"/>
+<path d="M470 70 q8 -10 0 -20 q-8 -10 0 -20" fill="none" stroke="#e0246b" stroke-width="2.5" opacity=".7" marker-end="url(#ahr)"/>
+<rect x="300" y="138" width="220" height="12" fill="#9aa9b0"/>
+<rect x="304" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="324" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="344" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="364" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="384" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="404" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="424" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="444" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="464" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="484" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="504" y="82" width="8" height="58" fill="#b8c5cb"/>
+<rect x="530" y="92" width="80" height="58" rx="6" fill="#2b3f48"/><circle cx="570" cy="121" r="22" fill="#40565f"/>
+<ellipse cx="581.0" cy="121.0" rx="10" ry="4.5" transform="rotate(0 581.0 121.0)" fill="#8fa3ab"/>
+<ellipse cx="570.0" cy="132.0" rx="10" ry="4.5" transform="rotate(90 570.0 132.0)" fill="#8fa3ab"/>
+<ellipse cx="559.0" cy="121.0" rx="10" ry="4.5" transform="rotate(180 559.0 121.0)" fill="#8fa3ab"/>
+<ellipse cx="570.0" cy="110.0" rx="10" ry="4.5" transform="rotate(270 570.0 110.0)" fill="#8fa3ab"/>
+<circle cx="570" cy="121" r="5" fill="#2b3f48"/>
+<rect x="250" y="150" width="380" height="64" rx="10" fill="#e8f0f3" stroke="#0b1f3a" stroke-width="3"/>
+<rect x="268" y="164" width="86" height="30" rx="3" fill="#1f6f4f"/><rect x="284" y="171" width="34" height="16" fill="#cfd8dc"/><text x="301" y="183" font-size="8" text-anchor="middle" fill="#1f2b30">ESP32</text>
+<rect x="556" y="160" width="62" height="36" rx="4" fill="#0b1f3a"/><text x="587" y="184" font-size="15" font-weight="700" text-anchor="middle" fill="#7ad3f0">5.1°C</text>
+<rect x="372" y="190" width="56" height="8" fill="#e0246b"/><rect x="372" y="198" width="56" height="8" fill="#f4f7f8" stroke="#9aa9b0"/><rect x="372" y="206" width="56" height="8" fill="#3fb4e6"/>
+<rect x="452" y="190" width="56" height="8" fill="#e0246b"/><rect x="452" y="198" width="56" height="8" fill="#f4f7f8" stroke="#9aa9b0"/><rect x="452" y="206" width="56" height="8" fill="#3fb4e6"/>
+<rect x="352" y="214" width="176" height="10" fill="#3fb4e6"/>
+<rect x="250" y="222" width="380" height="320" rx="14" fill="url(#foam)" stroke="#0b1f3a" stroke-width="3"/>
+<rect x="290" y="250" width="300" height="256" rx="6" fill="#f2fafd" stroke="#9cc9d8" stroke-width="2"/>
+<rect x="298" y="262" width="30" height="232" rx="10" fill="#bfe8f5" stroke="#3fb4e6" stroke-width="2"/>
+<rect x="552" y="262" width="30" height="232" rx="10" fill="#bfe8f5" stroke="#3fb4e6" stroke-width="2"/>
+<polygon points="351.5,277.5 342.0,283.0 332.5,277.5 332.5,266.5 342.0,261.0 351.5,266.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="370.6,277.5 361.1,283.0 351.5,277.5 351.5,266.5 361.1,261.0 370.6,266.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="389.6,277.5 380.1,283.0 370.6,277.5 370.6,266.5 380.1,261.0 389.6,266.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="408.7,277.5 399.2,283.0 389.6,277.5 389.6,266.5 399.2,261.0 408.7,266.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="503.9,277.5 494.4,283.0 484.9,277.5 484.9,266.5 494.4,261.0 503.9,266.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="523.0,277.5 513.5,283.0 503.9,277.5 503.9,266.5 513.5,261.0 523.0,266.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="542.1,277.5 532.5,283.0 523.0,277.5 523.0,266.5 532.5,261.0 542.1,266.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="361.1,294.0 351.5,299.5 342.0,294.0 342.0,283.0 351.5,277.5 361.1,283.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="380.1,294.0 370.6,299.5 361.1,294.0 361.1,283.0 370.6,277.5 380.1,283.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="399.2,294.0 389.6,299.5 380.1,294.0 380.1,283.0 389.6,277.5 399.2,283.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="494.4,294.0 484.9,299.5 475.4,294.0 475.4,283.0 484.9,277.5 494.4,283.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="513.5,294.0 503.9,299.5 494.4,294.0 494.4,283.0 503.9,277.5 513.5,283.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="532.5,294.0 523.0,299.5 513.5,294.0 513.5,283.0 523.0,277.5 532.5,283.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="551.6,294.0 542.1,299.5 532.5,294.0 532.5,283.0 542.1,277.5 551.6,283.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="351.5,310.5 342.0,316.0 332.5,310.5 332.5,299.5 342.0,294.0 351.5,299.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="370.6,310.5 361.1,316.0 351.5,310.5 351.5,299.5 361.1,294.0 370.6,299.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="389.6,310.5 380.1,316.0 370.6,310.5 370.6,299.5 380.1,294.0 389.6,299.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="408.7,310.5 399.2,316.0 389.6,310.5 389.6,299.5 399.2,294.0 408.7,299.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="503.9,310.5 494.4,316.0 484.9,310.5 484.9,299.5 494.4,294.0 503.9,299.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="523.0,310.5 513.5,316.0 503.9,310.5 503.9,299.5 513.5,294.0 523.0,299.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="542.1,310.5 532.5,316.0 523.0,310.5 523.0,299.5 532.5,294.0 542.1,299.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="361.1,327.0 351.5,332.5 342.0,327.0 342.0,316.0 351.5,310.5 361.1,316.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="380.1,327.0 370.6,332.5 361.1,327.0 361.1,316.0 370.6,310.5 380.1,316.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="399.2,327.0 389.6,332.5 380.1,327.0 380.1,316.0 389.6,310.5 399.2,316.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="494.4,327.0 484.9,332.5 475.4,327.0 475.4,316.0 484.9,310.5 494.4,316.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="513.5,327.0 503.9,332.5 494.4,327.0 494.4,316.0 503.9,310.5 513.5,316.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="532.5,327.0 523.0,332.5 513.5,327.0 513.5,316.0 523.0,310.5 532.5,316.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="551.6,327.0 542.1,332.5 532.5,327.0 532.5,316.0 542.1,310.5 551.6,316.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="351.5,343.5 342.0,349.0 332.5,343.5 332.5,332.5 342.0,327.0 351.5,332.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="370.6,343.5 361.1,349.0 351.5,343.5 351.5,332.5 361.1,327.0 370.6,332.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="389.6,343.5 380.1,349.0 370.6,343.5 370.6,332.5 380.1,327.0 389.6,332.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="408.7,343.5 399.2,349.0 389.6,343.5 389.6,332.5 399.2,327.0 408.7,332.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="503.9,343.5 494.4,349.0 484.9,343.5 484.9,332.5 494.4,327.0 503.9,332.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="523.0,343.5 513.5,349.0 503.9,343.5 503.9,332.5 513.5,327.0 523.0,332.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="542.1,343.5 532.5,349.0 523.0,343.5 523.0,332.5 532.5,327.0 542.1,332.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="361.1,360.0 351.5,365.5 342.0,360.0 342.0,349.0 351.5,343.5 361.1,349.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="380.1,360.0 370.6,365.5 361.1,360.0 361.1,349.0 370.6,343.5 380.1,349.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="399.2,360.0 389.6,365.5 380.1,360.0 380.1,349.0 389.6,343.5 399.2,349.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="494.4,360.0 484.9,365.5 475.4,360.0 475.4,349.0 484.9,343.5 494.4,349.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="513.5,360.0 503.9,365.5 494.4,360.0 494.4,349.0 503.9,343.5 513.5,349.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="532.5,360.0 523.0,365.5 513.5,360.0 513.5,349.0 523.0,343.5 532.5,349.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="551.6,360.0 542.1,365.5 532.5,360.0 532.5,349.0 542.1,343.5 551.6,349.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="351.5,376.5 342.0,382.0 332.5,376.5 332.5,365.5 342.0,360.0 351.5,365.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="370.6,376.5 361.1,382.0 351.5,376.5 351.5,365.5 361.1,360.0 370.6,365.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="389.6,376.5 380.1,382.0 370.6,376.5 370.6,365.5 380.1,360.0 389.6,365.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="408.7,376.5 399.2,382.0 389.6,376.5 389.6,365.5 399.2,360.0 408.7,365.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="503.9,376.5 494.4,382.0 484.9,376.5 484.9,365.5 494.4,360.0 503.9,365.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="523.0,376.5 513.5,382.0 503.9,376.5 503.9,365.5 513.5,360.0 523.0,365.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="542.1,376.5 532.5,382.0 523.0,376.5 523.0,365.5 532.5,360.0 542.1,365.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="361.1,393.0 351.5,398.5 342.0,393.0 342.0,382.0 351.5,376.5 361.1,382.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="380.1,393.0 370.6,398.5 361.1,393.0 361.1,382.0 370.6,376.5 380.1,382.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="399.2,393.0 389.6,398.5 380.1,393.0 380.1,382.0 389.6,376.5 399.2,382.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="494.4,393.0 484.9,398.5 475.4,393.0 475.4,382.0 484.9,376.5 494.4,382.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="513.5,393.0 503.9,398.5 494.4,393.0 494.4,382.0 503.9,376.5 513.5,382.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="532.5,393.0 523.0,398.5 513.5,393.0 513.5,382.0 523.0,376.5 532.5,382.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="551.6,393.0 542.1,398.5 532.5,393.0 532.5,382.0 542.1,376.5 551.6,382.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="351.5,409.5 342.0,415.0 332.5,409.5 332.5,398.5 342.0,393.0 351.5,398.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="370.6,409.5 361.1,415.0 351.5,409.5 351.5,398.5 361.1,393.0 370.6,398.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="389.6,409.5 380.1,415.0 370.6,409.5 370.6,398.5 380.1,393.0 389.6,398.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="408.7,409.5 399.2,415.0 389.6,409.5 389.6,398.5 399.2,393.0 408.7,398.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="503.9,409.5 494.4,415.0 484.9,409.5 484.9,398.5 494.4,393.0 503.9,398.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="523.0,409.5 513.5,415.0 503.9,409.5 503.9,398.5 513.5,393.0 523.0,398.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="542.1,409.5 532.5,415.0 523.0,409.5 523.0,398.5 532.5,393.0 542.1,398.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="361.1,426.0 351.5,431.5 342.0,426.0 342.0,415.0 351.5,409.5 361.1,415.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="380.1,426.0 370.6,431.5 361.1,426.0 361.1,415.0 370.6,409.5 380.1,415.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="399.2,426.0 389.6,431.5 380.1,426.0 380.1,415.0 389.6,409.5 399.2,415.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="494.4,426.0 484.9,431.5 475.4,426.0 475.4,415.0 484.9,409.5 494.4,415.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="513.5,426.0 503.9,431.5 494.4,426.0 494.4,415.0 503.9,409.5 513.5,415.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="532.5,426.0 523.0,431.5 513.5,426.0 513.5,415.0 523.0,409.5 532.5,415.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="551.6,426.0 542.1,431.5 532.5,426.0 532.5,415.0 542.1,409.5 551.6,415.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="351.5,442.5 342.0,448.0 332.5,442.5 332.5,431.5 342.0,426.0 351.5,431.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="370.6,442.5 361.1,448.0 351.5,442.5 351.5,431.5 361.1,426.0 370.6,431.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="389.6,442.5 380.1,448.0 370.6,442.5 370.6,431.5 380.1,426.0 389.6,431.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="408.7,442.5 399.2,448.0 389.6,442.5 389.6,431.5 399.2,426.0 408.7,431.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="503.9,442.5 494.4,448.0 484.9,442.5 484.9,431.5 494.4,426.0 503.9,431.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="523.0,442.5 513.5,448.0 503.9,442.5 503.9,431.5 513.5,426.0 523.0,431.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="542.1,442.5 532.5,448.0 523.0,442.5 523.0,431.5 532.5,426.0 542.1,431.5" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="361.1,459.0 351.5,464.5 342.0,459.0 342.0,448.0 351.5,442.5 361.1,448.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="380.1,459.0 370.6,464.5 361.1,459.0 361.1,448.0 370.6,442.5 380.1,448.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="399.2,459.0 389.6,464.5 380.1,459.0 380.1,448.0 389.6,442.5 399.2,448.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="494.4,459.0 484.9,464.5 475.4,459.0 475.4,448.0 484.9,442.5 494.4,448.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="513.5,459.0 503.9,464.5 494.4,459.0 494.4,448.0 503.9,442.5 513.5,448.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="532.5,459.0 523.0,464.5 513.5,459.0 513.5,448.0 523.0,442.5 532.5,448.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<polygon points="551.6,459.0 542.1,464.5 532.5,459.0 532.5,448.0 542.1,442.5 551.6,448.0" fill="none" stroke="#9cc9d8" stroke-width="1.6"/>
+<rect x="404" y="258" width="72" height="240" rx="12" fill="#fff" stroke="#9cc9d8" stroke-width="2"/>
+<circle cx="412" cy="268" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="268" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="282" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="282" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="296" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="296" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="310" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="310" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="324" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="324" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="338" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="338" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="352" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="352" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="366" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="366" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="380" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="380" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="394" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="394" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="408" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="408" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="422" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="422" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="436" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="436" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="450" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="450" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="464" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="464" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="412" cy="478" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<circle cx="468" cy="478" r="5" fill="#eaf6fb" stroke="#b5dbe8"/>
+<rect x="426" y="270" width="28" height="200" rx="12" fill="#f5f5f5" stroke="#5d6f77" stroke-width="2"/><rect x="426" y="300" width="28" height="60" fill="#c9e7f2" stroke="#5d6f77" stroke-width="2"/><rect x="430" y="470" width="20" height="16" rx="4" fill="#5d6f77"/>
+<line x1="370" y1="232" x2="370" y2="258" stroke="#3fb4e6" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="510" y1="232" x2="510" y2="258" stroke="#3fb4e6" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M500 214 V300" stroke="#5d6f77" stroke-width="3"/><circle cx="500" cy="304" r="6" fill="#0b1f3a"/>
+<line x1="230" y1="99" x2="310" y2="110" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="310" cy="110" r="3.5" fill="#7fa6c9"/>
+<text x="222" y="104" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="end">Heat sinks</text>
+<text x="222" y="123" font-size="13.5" fill="#a9c4df" text-anchor="end">carry heat out of the cap</text>
+<line x1="230" y1="161" x2="280" y2="178" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="280" cy="178" r="3.5" fill="#7fa6c9"/>
+<text x="222" y="166" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="end">ESP32 controller</text>
+<text x="222" y="185" font-size="13.5" fill="#a9c4df" text-anchor="end">runs the thermostat</text>
+<line x1="230" y1="223" x2="380" y2="202" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="380" cy="202" r="3.5" fill="#7fa6c9"/>
+<text x="222" y="228" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="end">Peltier elements</text>
+<text x="222" y="247" font-size="13.5" fill="#a9c4df" text-anchor="end">cold side faces the pen</text>
+<line x1="230" y1="325" x2="306" y2="330" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="306" cy="330" r="3.5" fill="#7fa6c9"/>
+<text x="222" y="330" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="end">Gel packs (optional)</text>
+<text x="222" y="349" font-size="13.5" fill="#a9c4df" text-anchor="end">backup cooling</text>
+<line x1="230" y1="447" x2="264" y2="452" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="264" cy="452" r="3.5" fill="#7fa6c9"/>
+<text x="222" y="452" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="end">Insulated foam walls</text>
+<text x="222" y="471" font-size="13.5" fill="#a9c4df" text-anchor="end">slow heat leaking in</text>
+<line x1="732" y1="99" x2="606" y2="112" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="606" cy="112" r="3.5" fill="#7fa6c9"/>
+<text x="740" y="104" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="start">5 V fan</text>
+<text x="740" y="123" font-size="13.5" fill="#a9c4df" text-anchor="start">cools the heat sinks</text>
+<line x1="732" y1="161" x2="616" y2="178" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="616" cy="178" r="3.5" fill="#7fa6c9"/>
+<text x="740" y="166" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="start">OLED display</text>
+<text x="740" y="185" font-size="13.5" fill="#a9c4df" text-anchor="start">live temperature</text>
+<line x1="732" y1="285" x2="506" y2="304" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="506" cy="304" r="3.5" fill="#7fa6c9"/>
+<text x="740" y="290" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="start">Temperature sensor</text>
+<text x="740" y="309" font-size="13.5" fill="#a9c4df" text-anchor="start">DS18B20, beside the pen</text>
+<line x1="732" y1="373" x2="474" y2="380" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="474" cy="380" r="3.5" fill="#7fa6c9"/>
+<text x="740" y="378" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="start">Bubble-wrap pen cell</text>
+<text x="740" y="397" font-size="13.5" fill="#a9c4df" text-anchor="start">no shaking or knocks</text>
+<line x1="732" y1="431" x2="530" y2="430" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="530" cy="430" r="3.5" fill="#7fa6c9"/>
+<text x="740" y="436" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="start">Honeycomb insert</text>
+<text x="740" y="455" font-size="13.5" fill="#a9c4df" text-anchor="start">holds everything in place</text>
+<line x1="732" y1="489" x2="454" y2="452" stroke="#7fa6c9" stroke-width="1.3"/><circle cx="454" cy="452" r="3.5" fill="#7fa6c9"/>
+<text x="740" y="494" font-size="17" font-weight="700" fill="#eaf3fc" text-anchor="start">Autoinjector pen</text>
+<text x="740" y="513" font-size="13.5" fill="#a9c4df" text-anchor="start">kept at 2–8 °C</text>
+<text x="440" y="575" font-size="14" fill="#a9c4df" text-anchor="middle">CAP: active cooling + electronics   ·   BODY: insulation + pen cell</text>
+</svg>
